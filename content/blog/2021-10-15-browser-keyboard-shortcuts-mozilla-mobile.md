@@ -2,11 +2,14 @@
 layout: post
 title: Useful bookmark keywords for Firefox (mobile) development
 aliases: ['/posts/2021/10/15/browser-keyboard-shortcuts-mozilla-mobile']
+updated: 2026-12-08T19:46-05:00
 taxonomies:
   tags: ['mozilla', "workflow"]
   categories:
     - blog
 ---
+
+**EDIT (2026-12-08):** Updated with `sfd`, `bug`, and `phab` keywords.
 
 Firefox has support for keyword search in the address bar, which is handy during development at Mozilla. There are often many sources of information to look through and being able to get to them efficiently will save you _a lot_ of time.
 
@@ -23,6 +26,7 @@ Search Fox is another internal tool at Mozilla for code indexes across all of mo
  - sf - regular indexes of mozilla-central.
  - sfm - search through mozilla-mobile repositories (this includes application-services too).
  - sff - search through the 68 release branch code. This is particularly useful for mobile because it's the last release of Fennec (old Firefox Mobile) if you want to compare implementations.
+ - sfd - the same mozilla-central repositories but with fancier search capabilities that use tokenization amongst many others.
 
 ```
 Name: Searchfox - mozilla-central
@@ -36,6 +40,10 @@ URL: https://searchfox.org/mozilla-mobile/search?path=&q=%s
 Name: Searchfox - Fennec - mozsearch
 Keyword: sff
 URL: http://searchfox.org/mozilla-esr68/search?q=%s&path=
+
+Name: Searchfox - mozilla-disco
+Keyword: sfd
+URL: https://searchfox.org/firefox-disco/search?q=%s+platform%3Aandroid&as=query
 ```
 
 # Mercurial
@@ -48,9 +56,25 @@ Keyword: diff
 URL: https://hg.mozilla.org/mozilla-central/rev/%s
 ```
 
-# Github
+# Bugzilla & Phabricator
 
-Many of our mobile projects are on Github so having quick access to an issue or pull request is great. We currently work on Android Components, Fenix and Focus a lot, so these keywords let me get to an issue or pull request directly. For example, `aci 10000` for navigating to the 10,000 issue in Android Components.
+Most of Mozilla uses Bugzilla for project tracking and Phabricator for submitting patches, so it's quicker to have keywords there too:
+
+```
+Name: Search by bug number
+Keyword: bug
+URL: https://bugzilla.mozilla.org/show_bug.cgi?id=%s
+
+Name: Phabricator Search
+Keyword: phab
+URL: https://phabricator.services.mozilla.com/%s
+```
+
+# Github (Deprecated)
+
+We have archived these repositories after the move into `mozilla-central` for all our Android projects, however these projects are still useful for historical search and blame.
+
+~Many of our mobile projects are on Github so having quick access to an issue or pull request is great. We currently work on Android Components, Fenix and Focus a lot, so these keywords let me get to an issue or pull request directly. For example, `aci 10000` for navigating to the 10,000 issue in Android Components.~
 
 ```
 Name: Github - Android Components - Issues/Pull Requests
